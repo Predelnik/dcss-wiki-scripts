@@ -205,12 +205,12 @@ end
 ---@param action? fun()
 ---@param is_small_change? boolean
 ---@return boolean
-function StaticContext:conditional_update(log_line, action, is_small_change)
+function StaticContext:conditional_update(log_line, action, is_small_change, skip_no_update_check)
 	local answer = 'y'
 	if self.skip_small and is_small_change then
 		return false
 	end
-	if self.no_update then
+	if not skip_no_update_check and self.no_update then
 		return false
 	end
 	if self.confirm then
@@ -530,7 +530,7 @@ for _, name in ipairs(key_list) do
 		if cur_data == nil then
 			if not args.no_add then
 				local log_line = string.format('"%s" added.', name)
-				static_context:conditional_update(log_line, function() cur_tbl[name] = data end)
+				static_context:conditional_update(log_line, function() cur_tbl[name] = data end, false, true)
 			end
 		else
 			print(string.format("Capitalized name for '%s' will be corrected."), name)
@@ -557,7 +557,7 @@ if not args.no_remove then
 	for _, key in ipairs(cur_keys) do
 		if src_tbl[key] == nil then
 			local log_line = string.format("Removed '%s'", key)
-			static_context:conditional_update(log_line, function() cur_tbl[key] = nil end)
+			static_context:conditional_update(log_line, function() cur_tbl[key] = nil end, false, true)
 		end
 	end
 end
