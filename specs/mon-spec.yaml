@@ -1,12 +1,12 @@
 root:
-  order: ["Name", "Colour", Glyph, Tile, Speed, HD, HD__QUOTED__, "Average HP 10x", AC, EV, Attacks, Holiness, "Item Use", Habitat, Spellsets, Flags, Willpower, Resistances, Vulnerabilities, XP, Size, Intelligence, Genus, Species, Description, Quote]
+  order: ["Name", "Colour", Glyph, Tile, Speed, HD, "Average HP 10x", AC, EV, Attacks, Holiness, "Item Use", Habitat, Spellsets, Flags, Willpower, Resistances, Vulnerabilities, XP, Size, Intelligence, Genus, Species, God, Description, Quote]
   final_comma: true
 root.Attacks:
   final_comma: true
   default_value: []
 root.Attacks.element:
   inline: true
-  order: [Damage, Type, Flavour]
+  order: [Damage, Type, Flavour, Reach, Cleaves]
 root.Spellsets:
   final_comma: true
 root.Spellsets.element:
