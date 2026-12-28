@@ -1,5 +1,5 @@
 root:
-  order: ["Name", "Colour", Glyph, Tile, Speed, HD, "Average HP 10x", AC, EV, Attacks, Holiness, "Item Use", Habitat, Spellsets, Flags, Willpower, Resistances, Vulnerabilities, XP, Size, Intelligence, Genus, Species, God, Description, Quote]
+  order: ["Name", "Plural", "Colour", Glyph, Tile, Speed, HD, "Average HP 10x", AC, EV, Attacks, Holiness, "Item Use", Habitat, Spellsets, Flags, Willpower, Resistances, Vulnerabilities, XP, Size, Intelligence, Genus, Species, God, Fragments, Description, Quote]
   final_comma: true
 root.Attacks:
   final_comma: true
@@ -13,7 +13,7 @@ root.Spellsets.element:
   final_comma: true
 root.Spellsets.element.element:
   inline: true
-  order: [Spell, Damage, Flags]
+  order: [Spell, Damage, Flags, Noise]
   compare_key: Spell
 root.Spellsets.element.element.Flags:
   inline: true
