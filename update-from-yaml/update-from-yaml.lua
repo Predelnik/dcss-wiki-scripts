@@ -566,5 +566,9 @@ end
 local dst_path = args.output
 io.open(dst_path, 'w'):write(_table_dump(cur_tbl, spec_tbl))
 print(string.format("Written output to '%s'", dst_path))
-print('\nFull transfer log:\n')
-print(static_context.log)
+if static_context.log == '' then
+	print('No changes from current version.')
+else
+	print('\nChanges from current version:\n')
+	print(static_context.log)
+end
